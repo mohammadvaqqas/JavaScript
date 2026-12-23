@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Mohammad Vaqqas</h1>
+    <button id="stop">Stop</button>
+</body>
+<script>
+    setTimeout(() => {              // we can define function seperatly and give function reference in setTimeout(func, 2000)
+        console.log("Vaqqas")
+    }, 2000);
+
+    const changeText = function () {
+        document.querySelector('h1').innerHTML = 'best JS series'
+    }
+    const changeMe = setTimeout(changeText, 3000);
+
+    // to clear the setTimeout
+    document.querySelector('#stop').addEventListener('click', () => {
+        clearTimeout(changeMe)
+        console.log('Set time out stopped')
+    })
+    
+</script>
+</html>
